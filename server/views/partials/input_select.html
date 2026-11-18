@@ -3,7 +3,7 @@
 <div class="form-group {{ .field.FormGroupClass }}">
     <label class="control-label" for="{{ .field.ID }}"
            {{ if .field.Help }}data-toggle="popover" data-trigger="hover" title="{{ .field.Label }}" data-content="{{ .field.Help }}"{{ end }}>
-           {{ .field.Label }} {{ if .field.Required}}<i class="fas fa-asterisk fa-xs text-danger"></i>{{ end }} 
+           {{ .field.Label }} {{ if .field.Required}}<i aria-required="true" class="fas fa-asterisk fa-xs text-danger"></i>{{ end }} 
            {{ if .field.Help }}<i class="fas fa-question-circle text-primary"></i>{{ end }}</label>
     <select id="{{ .field.ID }}" name="{{ .field.Name }}"
            class="form-control {{ template "partials/classes.html" . }}"

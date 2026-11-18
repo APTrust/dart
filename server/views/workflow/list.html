@@ -16,7 +16,7 @@
   </thead>
   <tbody>
     {{ range $index, $item := .items }}
-    <tr class="clickable-row" onclick="location.href='/workflows/edit/{{ $item.ID }}'">
+    <tr tabindex="0" class="clickable-row" onkeydown="handleWorkflowKeyPress(event, this)" onclick="location.href='/workflows/edit/{{ $item.ID }}'">
       <td>{{ $item.Name }}</td>
       <td>{{ $item.Description }}</td>
     </tr>
@@ -29,5 +29,13 @@
 {{ template "partials/pager.html" . }}
 
 {{ template "partials/page_footer.html" .}}
+
+<script>
+  function handleWorkflowKeyPress(event, workflow){
+    if (event.key == 'Enter') {
+      workflow.click();
+    }
+  }
+</script>
 
 {{ end }}

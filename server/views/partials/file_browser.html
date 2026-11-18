@@ -60,7 +60,7 @@
         {{ end }}
 
         {{ if $item.FileInfo.IsDir }}
-        <div class="{{ $cssClass }}" draggable="true" data-full-path="{{ $item.FullPath }}" data-item-type="directory" title="{{ $item.FileInfo.Name }} - Click link to open. Click icon to drag and drop."><i class="far fa-folder"></i>
+        <div class="{{ $cssClass }}" draggable="true" data-full-path="{{ $item.FullPath }}" data-item-type="directory" title="{{ $item.FileInfo.Name }} - Click link to open. Click icon to drag and drop."><i aria-label="Folder" role="img" class="far fa-folder"></i>
             <a class="file-link" href="?directory={{ $item.FullPath }}&showHiddenFiles={{ $showHiddenFiles }}" data-full-path="{{ $item.FullPath }}" data-item-type="directory">{{ $item.FileInfo.Name }}</a>
         </div>
         {{ else }}
