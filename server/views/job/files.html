@@ -29,7 +29,7 @@
         <div id="dropZone" class="drop-zone">
             <div class="text-center upload-icon-div" id="uploadIcon">
                 <p>{{ .dragDropInstructions }}</p>
-                <img src="/assets/img/upload.png" alt="Drop files here">
+                <img aria-hidden="true" src="/assets/img/upload.png" alt="Drop files here">
             </div>
 
 
@@ -154,6 +154,12 @@
         // console.log("Attached drag and drop events")
     }
     attachDragAndDropEvents();
+
+    function handleRemoveFileKeyPress(event, file){
+        if (event.key == 'Enter') {
+        file.click();
+        }
+    }
 </script>
 
 

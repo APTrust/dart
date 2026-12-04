@@ -5,7 +5,8 @@
 <h3 class="h2">{{ .settings.Name }}</h3>
 
 <div class="form-group">
-  <textarea id="txtJson" name="txtJson" class="form-control" rows="20">{{- .json -}}</textarea>
+  <label>Data to Copy:</label>
+  <textarea aria-label="Data to copy" id="txtJson" name="txtJson" class="form-control" rows="20">{{- .json -}}</textarea>
 </div>
 
 <div class="mt-1 mb-1 p-4 alert-danger" style="display:{{ .displayPlaintextWarning }}">
@@ -22,9 +23,9 @@
     {{ end }}
 
     <p>Do not post these settings publicly, and be careful who you share them with.</p>
-    <p>For more info see
-    <a target="_blank" href="https://aptrust.github.io/dart-docs/users/settings/storage_services/#password">
-    https://aptrust.github.io/dart-docs/users/settings/storage_services/#password</a></p>
+    <p>For more info see 
+    <a target="_blank" href="https://docs.aptrust.org/dart-docs/dart3/users/settings/storage_services">
+    the DART Storage Services documentation.</a></p>
 </div>
 
 
