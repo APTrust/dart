@@ -27,7 +27,11 @@
 
     <div class="card mb-3">
       <div class="card-header">
-        <a data-toggle="collapse" href="#{{ $tagFile.Name }}" aria-expanded="true" aria-controls="{{ $tagFile.Name }}">{{ $tagFile.Name }}</a>
+        <a class="card-toggle" data-toggle="collapse" href="#{{ $tagFile.Name }}" role="button" aria-expanded="true" aria-controls="{{ $tagFile.Name }}">
+          <i class="fas fa-chevron-up card-toggle-icon" aria-hidden="true"></i>
+          {{ $tagFile.Name }}
+          <small class="card-toggle-hint text-muted ml-2">(click to collapse)</small>
+        </a>
         <div class="what-is-showing float-right text-muted">
           <i>Tags with default values are not showing.</i>
         </div>
@@ -116,6 +120,27 @@ function attachDeleteHandlers() {
 }
 
 attachDeleteHandlers()
+
+// Keep the arrow icon and hint text on each card header in sync with
+// whether its card body is expanded or collapsed. Bootstrap updates
+// aria-expanded on the toggle link for screen readers; this updates
+// the visual cues.
+function updateCardToggle(bodyId, expanded) {
+  let toggle = $('.card-toggle').filter(function() {
+    return $(this).attr('aria-controls') === bodyId
+  })
+  toggle.find('.card-toggle-icon')
+    .toggleClass('fa-chevron-up', expanded)
+    .toggleClass('fa-chevron-down', !expanded)
+  toggle.find('.card-toggle-hint')
+    .text(expanded ? '(click to collapse)' : '(click to expand)')
+}
+
+$('.card-body.collapse').on('show.bs.collapse', function() {
+  updateCardToggle(this.id, true)
+}).on('hide.bs.collapse', function() {
+  updateCardToggle(this.id, false)
+})
 </script>
 
 
