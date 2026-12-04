@@ -3,7 +3,7 @@
 <div class="form-group" data-custom-tag-id="{{ .field.id }}">
     <input type="text" id="{{ .field.id }}-name" value="{{ .field.name }}" class="form-control custom-tag custom-tag-name" placeholder="Tag name" data-tag-id="{{ .field.id }}"/>
     <input type="text" id="{{ .field.id }}-value" value="{{ .field.value }}" class="form-control custom-tag custom-tag-value" placeholder="Tag value" data-tag-id="{{ .field.id }}"/>
-    <a href="#" class="deleteCustomTag" data-tag-id="{{ .field.id }}" aria-label="Delete custom tag"><i class="far fa-times-circle text-danger" aria-hidden="true"></i></a>
+    <button type="button" class="btn btn-link p-0 text-danger deleteCustomTag" data-tag-id="{{ .field.id }}" aria-label="Delete custom tag" title="Delete custom tag"><i class="far fa-times-circle" aria-hidden="true"></i></button>
 </div>
 
 {{ end }}

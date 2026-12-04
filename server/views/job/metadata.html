@@ -101,8 +101,12 @@ function attachDeleteHandlers() {
     //let label = $(`label[for="tagId"]`)
     console.log(tagId)
     var deleteId = `delete-${tagId}`
-    var html = `<span style="float: right; cursor:pointer;" title="Delete this tag" id="${deleteId}"><i class="fas fa-times text-danger" role="img" aria-label="Delete this tag"></i></span>`
-    $(html).insertBefore(element)
+    // Name each button after its tag, so screen reader users can tell
+    // the delete buttons apart. Set via .attr() so the name is escaped.
+    let tagName = $(`label[for="${tagId}"]`).text().trim()
+    let deleteLabel = tagName ? `Delete tag ${tagName}` : 'Delete this tag'
+    var html = `<button type="button" class="btn btn-link p-0 text-danger float-right" id="${deleteId}"><i class="fas fa-times" aria-hidden="true"></i></button>`
+    $(html).attr({ 'aria-label': deleteLabel, 'title': deleteLabel }).insertBefore(element)
     var selector = "#" + deleteId
     $(selector).on('click', function(ev) {
       let data = { 'tagId': tagId }

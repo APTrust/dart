@@ -16,9 +16,13 @@
         {{ .tag.DefaultValue }}
         {{ end }}
     </td>
-    <td class="clickable-cell" {{ if not .tag.IsBuiltIn }} onclick="confirmBackgroundDeletion('Delete this tag definition?', '/profiles/delete_tag/{{ .bagItProfileID }}/{{ .tag.ID }}')" {{ end }}>
+    <td>
         {{ if not .tag.IsBuiltIn }}
-        <i class="fas fa-times text-danger" role="img" aria-label="Delete {{ .tag.TagName }}" title="Delete {{ .tag.TagName }}"></i>
+        <button type="button" class="btn btn-link p-0 text-danger"
+                aria-label="Delete {{ .tag.TagName }}" title="Delete {{ .tag.TagName }}"
+                onclick="confirmBackgroundDeletion('Delete this tag definition?', '/profiles/delete_tag/{{ .bagItProfileID }}/{{ .tag.ID }}')">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
         {{ end }}
     </td>
 </tr>
