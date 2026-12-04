@@ -18,7 +18,7 @@
     </td>
     <td class="clickable-cell" {{ if not .tag.IsBuiltIn }} onclick="confirmBackgroundDeletion('Delete this tag definition?', '/profiles/delete_tag/{{ .bagItProfileID }}/{{ .tag.ID }}')" {{ end }}>
         {{ if not .tag.IsBuiltIn }}
-        <i class="fas fa-times text-danger" title="Delete {{ .tag.TagName }}"></i>
+        <i class="fas fa-times text-danger" role="img" aria-label="Delete {{ .tag.TagName }}" title="Delete {{ .tag.TagName }}"></i>
         {{ end }}
     </td>
 </tr>

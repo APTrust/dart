@@ -25,31 +25,31 @@
         <!-- Packaging Info -->
         {{ if $job.PackageAttempted }}
         {{ if $job.PackageSucceeded }}
-        <i class="fa fa-check mr-2" aria-hidden="true" style="color: green;"></i> Packaged
+        <i class="fa fa-check mr-2" role="img" aria-label="Succeeded:" style="color: green;"></i> Packaged
         {{ if $job.Outcome.BagItProfileName }}
         with profile {{ $job.Outcome.BagItProfileName }}
         {{ end }}
         <br />
         {{ else }}
-        <i class="fa fa-times mr-2" aria-hidden="true" style="color: red;"></i> Packaging failed <br />
+        <i class="fa fa-times mr-2" role="img" aria-label="Failed:" style="color: red;"></i> Packaging failed <br />
         {{ end }}
         {{ end }}
 
         <!-- Validation Info -->
         {{ if $job.ValidationAttempted }}
         {{ if $job.ValidationSucceeded }}
-        <i class="fa fa-check mr-2" aria-hidden="true" style="color: green;"></i> Validation succeeded <br />
+        <i class="fa fa-check mr-2" role="img" aria-label="Succeeded:" style="color: green;"></i> Validation succeeded <br />
         {{ else }}
-        <i class="fa fa-times mr-2" aria-hidden="true" style="color: red;"></i> Validation failed <br />
+        <i class="fa fa-times mr-2" role="img" aria-label="Failed:" style="color: red;"></i> Validation failed <br />
         {{ end }}
         {{ end }}
 
         <!-- Upload info -->
         {{ range $a, $uploadTarget := $job.Outcome.SuccessfulUploads }}
-        <i class="fa fa-check mr-2" aria-hidden="true" style="color: green;"></i> Uploaded to {{ $uploadTarget }} <br />
+        <i class="fa fa-check mr-2" role="img" aria-label="Succeeded:" style="color: green;"></i> Uploaded to {{ $uploadTarget }} <br />
         {{ end }}
         {{ range $a, $uploadTarget := $job.Outcome.FailedUploads }}
-        <i class="fa fa-times mr-2" aria-hidden="true" style="color: red;"></i> Upload to {{ $uploadTarget }} failed <br />
+        <i class="fa fa-times mr-2" role="img" aria-label="Failed:" style="color: red;"></i> Upload to {{ $uploadTarget }} failed <br />
         {{ end }}
         {{ $job.Outcome.Message }}
       </td>

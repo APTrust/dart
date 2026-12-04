@@ -101,7 +101,7 @@ function attachDeleteHandlers() {
     //let label = $(`label[for="tagId"]`)
     console.log(tagId)
     var deleteId = `delete-${tagId}`
-    var html = `<span style="float: right; cursor:pointer;" title="Delete this tag" id="${deleteId}"><i class="fas fa-times text-danger"></i></span>`
+    var html = `<span style="float: right; cursor:pointer;" title="Delete this tag" id="${deleteId}"><i class="fas fa-times text-danger" role="img" aria-label="Delete this tag"></i></span>`
     $(html).insertBefore(element)
     var selector = "#" + deleteId
     $(selector).on('click', function(ev) {

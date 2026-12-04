@@ -12,7 +12,7 @@
     <td class="fileCount">{{ $dirStats.FileCount }}</td>
     <td class="fileSize" data-bytes="{{ $dirStats.TotalBytes }}">{{ $dirStats.TotalBytes }}</td>
     <td tabindex="0" class="clickable delete-file" onkeydown="handleRemoveFileKeyPress(event, this)" onclick="confirmForegroundDeletion('<span role=\'dialog\'>Do you want to remove this item?</span>', {{ .fileDeletionUrl }}, { 'fullPath': '{{ .filepath }}', 'directory': '{{ .currentDir }}' })">
-      <i class="fas fa-times text-danger" title="Delete {{ .filepath }}"></i>
+      <i class="fas fa-times text-danger" role="img" aria-label="Delete {{ .filepath }}" title="Delete {{ .filepath }}"></i>
     </td>
 </tr>
 {{ end }}

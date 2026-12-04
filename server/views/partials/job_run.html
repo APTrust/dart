@@ -643,8 +643,8 @@ an idea of what goes into them.
 
     // Now add upload errors if there were any.
     if (result.uploadResults) {
-      let greenCheck = '<i class="fa fa-check mr-2" aria-hidden="true" style="color: green;"></i>'
-      let redX = '<i class="fa fa-times mr-2" aria-hidden="true" style="color: red;"></i>'
+      let greenCheck = '<i class="fa fa-check mr-2" role="img" aria-label="Succeeded:" style="color: green;"></i>'
+      let redX = '<i class="fa fa-times mr-2" role="img" aria-label="Failed:" style="color: red;"></i>'
       result.uploadResults.forEach(function (uploadResult) {
         if (uploadResult.errors && Object.values(uploadResult.errors).length > 0) {
           html += `<p class='font-weight-bold'>${redX} Upload Errors (${uploadResult.remoteTargetName})</p><ol>`
@@ -682,7 +682,7 @@ an idea of what goes into them.
   function showBatchJobSucceeded(data) {
     if (weAreRunningAWorkflowBatch && data.stage == "") {
       let html = `<div class="row batch-result">
-            <i class="fa fa-check mr-2" aria-hidden="true" style="color: green;"></i>
+            <i class="fa fa-check mr-2" role="img" aria-label="Succeeded:" style="color: green;"></i>
             Line ${batchLineNumber} - ${settings.name}
             </div>`
       $('#workflowResults').append(html)
@@ -707,7 +707,7 @@ an idea of what goes into them.
       }
       let html = `
           <div class="row batch-result">
-            <i class="fa fa-times mr-2" aria-hidden="true" style="color: red;"></i>
+            <i class="fa fa-times mr-2" role="img" aria-label="Failed:" style="color: red;"></i>
               Line ${batchLineNumber} - ${settings.name}
             <ul>
               ${errItems.join("\n")}
