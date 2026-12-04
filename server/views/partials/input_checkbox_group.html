@@ -4,12 +4,18 @@
 {{/*
   ARIA does not permit aria-required on role="group", so we convey
   the required state through the group's accessible name instead.
+
+  The checkboxes are list items so screen readers announce how many
+  options the group has ("list, 4 items"). list-unstyled hides the
+  bullets. role="list" is explicit because Safari/VoiceOver drops list
+  semantics from lists styled with list-style: none.
 */}}
 <div role="group" id="{{ .field.ID }}Group"
      {{ if .field.Label }}aria-label="{{ .field.Label }}{{ if .field.Required }} (required){{ end }}"{{ end }}
      {{ if .field.Error }}aria-describedby="{{ .field.ID }}Error"{{ end }}>
+<ul class="list-unstyled mb-0" role="list">
 {{ range $index, $option := .field.Choices }}
-<div class="form-check {{ template "partials/classes.html" $field }} {{ $field.FormGroupClass }}"
+<li class="form-check {{ template "partials/classes.html" $field }} {{ $field.FormGroupClass }}"
      {{ template "partials/attrs.html" $field }}
      {{ if $field.Hide }}style="display:none;"{{ end }}>
   <label class="form-check-label">
@@ -18,8 +24,9 @@
     {{ if $field.Error }}aria-invalid="true" aria-describedby="{{ $field.ID }}Error"{{ end }} />
     {{ $option.Label }}
   </label>
-</div>
+</li>
 {{ end }}
+</ul>
 </div>
 
 <small id="{{ .field.ID }}Error" class="form-text text-danger">
