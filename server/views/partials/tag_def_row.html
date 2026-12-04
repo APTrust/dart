@@ -6,9 +6,17 @@
         <i class="fas fa-question-circle text-primary" data-toggle="popover" data-trigger="hover" title="{{ .tag.TagName }}" data-content="{{ .tag.Help }}"></i>
         {{ end }}
     </td>
-    <td class="clickable-cell"  onclick="loadIntoModal('get', 'Tag Definition', '/profiles/edit_tag/{{ .bagItProfileID }}/{{ .tag.ID }}')" >
-        {{ .tag.TagName }}
+    <td>
+        <button type="button" class="btn btn-link p-0 text-left"
+                onclick="loadIntoModal('get', 'Tag Definition', '/profiles/edit_tag/{{ .bagItProfileID }}/{{ .tag.ID }}')">
+            {{ .tag.TagName }}
+        </button>
     </td>
+    {{/*
+      Mouse users can click the default value too. Keyboard and screen
+      reader users get the same action from the tag name button above,
+      so this cell isn't a separate tab stop.
+    */}}
     <td class="clickable-cell"  onclick="loadIntoModal('get', 'Tag Definition', '/profiles/edit_tag/{{ .bagItProfileID }}/{{ .tag.ID }}')" >
         {{ if .tag.SystemMustSet }}
         <span class='text-muted'>[Set automatically by bagger]</span>
