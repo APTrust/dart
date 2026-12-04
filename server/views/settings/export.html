@@ -10,35 +10,35 @@
  {{ template "partials/input_text.html" dict "field" .form.Fields.Name }}
 
   <div class="card mb-3">
-    <div class="card-header">App Settings</div>
+    <div class="card-header"><h2 class="h5 mb-0">App Settings</h2></div>
     <div class="card-body">
         {{ template "partials/input_checkbox_group.html" dict "field" .form.Fields.AppSettings }}
     </div>
   </div>
 
   <div class="card mb-3">
-    <div class="card-header">BagIt Profiles</div>
+    <div class="card-header"><h2 class="h5 mb-0">BagIt Profiles</h2></div>
     <div class="card-body">
         {{ template "partials/input_checkbox_group.html" dict "field" .form.Fields.BagItProfiles }}
     </div>
   </div>
 
   <div class="card mb-3">
-    <div class="card-header">Remote Repositories</div>
+    <div class="card-header"><h2 class="h5 mb-0">Remote Repositories</h2></div>
     <div class="card-body">
         {{ template "partials/input_checkbox_group.html" dict "field" .form.Fields.RemoteRepositories }}
     </div>
   </div>
 
   <div class="card mb-3">
-    <div class="card-header">Storage Services</div>
+    <div class="card-header"><h2 class="h5 mb-0">Storage Services</h2></div>
     <div class="card-body">
         {{ template "partials/input_checkbox_group.html" dict "field" .form.Fields.StorageServices }}
     </div>
   </div>
 
   <div class="card mb-3">
-    <div class="card-header">Setup Questions (optional)
+    <div class="card-header"><h2 class="h5 mb-0">Setup Questions (optional)</h2>
       <span class="float-right">
         <a role="button" class="btn btn-primary btn-sm" id="btnAddQuestions" title="Add questions to help other users import these settings." href="javascript:loadIntoModal('get', 'New Export Question', '/settings/export/questions/new/{{ .settings.ID }}')">Add</a>
         <a role="button" class="btn btn-info btn-sm" id="btnQuestionHelp" target="_blank" href="https://aptrust.github.io/dart-docs/users/settings/export/#export-questions">Help</a>
